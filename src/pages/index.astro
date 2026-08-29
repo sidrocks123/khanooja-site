@@ -6,10 +6,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 
 const home = await getEntry('pages', 'home');
 const { Content } = await render(home!);
+const lines = (home!.data.headline ?? home!.data.title).split('|');
 ---
 <Base title={home!.data.title} description={home!.data.description}>
   <div class="eyebrow"><span>Siddhartha Khanooja</span><span>Mumbai</span></div>
-  <h1>I build AI products<br />for capital markets.</h1>
+  <h1>{lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
   <div class="thesis"><Content /></div>
   <WorkIndex />
   <SiteFooter />

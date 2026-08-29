@@ -26,6 +26,10 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Rendered as the page h1 where present. Kept here rather than in the
+    // template so that no prose lives in markup. Line breaks are authored
+    // with a pipe, so the headline controls its own wrap.
+    headline: z.string().optional(),
   }),
 });
 
