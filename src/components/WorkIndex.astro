@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<nav class="work" aria-label="Selected work">
+  {entries.map((e) => (
+    <div class="work-row">
+      <span class="work-num" aria-hidden="true">{String(e.data.order).padStart(2, '0')}</span>
+      <span>
+        <span class="work-title"><a href={`/work/${e.id}/`}>{e.data.title}</a></span>
+        <span class="work-decision">{e.data.decision}</span>
+      </span>
+      <span class="work-measure">{e.data.measure}</span>
+    </div>
+  ))}
+</nav>

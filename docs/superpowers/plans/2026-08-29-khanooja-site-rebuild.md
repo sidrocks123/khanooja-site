@@ -643,7 +643,7 @@ const { Content } = await render(home);
 
 - [ ] **Step 5: Build and verify the row renders**
 
-Run: `npm run build && grep -c "work-row" dist/index.html`
+Run: `npm run build && grep -o 'class="work-row"' dist/index.html | wc -l`
 Expected: `1` at this point (only the agentic trading stub exists). The remaining three arrive in Tasks 5 and 6.
 
 - [ ] **Step 6: Verify the measured-value column is present**
@@ -820,7 +820,7 @@ Expected: clean. Fix any flagged dash before continuing.
 
 - [ ] **Step 5: Build and verify all four rows and routes**
 
-Run: `npm run build && grep -c "work-row" dist/index.html`
+Run: `npm run build && grep -o 'class="work-row"' dist/index.html | wc -l`
 Expected: `4`.
 
 Run: `for s in agentic-trading night-owl mcp apple-card; do test -f "dist/work/$s/index.html" && echo "$s OK" || echo "$s MISSING"; done`
@@ -981,7 +981,7 @@ const posts = (await getCollection('writing'))
 
 - [ ] **Step 8: Build and verify**
 
-Run: `npm run build && grep -c "post-row" dist/writing/index.html`
+Run: `npm run build && grep -o 'class="post-row"' dist/writing/index.html | wc -l`
 Expected: `2`.
 
 Run: `grep -oE "Jul 2021|Mar 2022" dist/writing/index.html`
