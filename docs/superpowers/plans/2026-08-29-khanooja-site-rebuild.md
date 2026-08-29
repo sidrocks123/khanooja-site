@@ -50,7 +50,7 @@ The build-time enforcement of the dash rule, ported from `check_dashes()` in the
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/",
+    "test": "node --test \"scripts/**/*.test.mjs\"",
     "check:prose": "node scripts/check-prose.mjs",
     "build": "npm run check:prose && astro build",
     "dev": "astro dev",
@@ -389,7 +389,7 @@ git commit -m "Scaffold Astro site with the Instrument design tokens"
 Defines the typed content layer. Schemas are the guard that stops a case study shipping without the pieces the home page index needs.
 
 **Files:**
-- Create: `src/content/config.ts`
+- Create: `src/content.config.ts`
 - Create: `src/content/pages/home.md`
 - Test: `scripts/schema.test.mjs`
 
@@ -397,7 +397,7 @@ Defines the typed content layer. Schemas are the guard that stops a case study s
 - Consumes: nothing from earlier tasks.
 - Produces: three collections. `work` entries have `{ title, summary, decision, measure, order }` where `order` is a number controlling home page sequence. `writing` entries have `{ title, date, summary }`. `pages` entries have `{ title, description }`. Later tasks read these via `getCollection('work')`, `getCollection('writing')` and `getEntry('pages', 'home')`.
 
-- [ ] **Step 1: Create `src/content/config.ts`**
+- [ ] **Step 1: Create `src/content.config.ts`**
 
 ```typescript
 import { defineCollection, z } from 'astro:content';
