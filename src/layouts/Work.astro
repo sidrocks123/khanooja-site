@@ -1,10 +1,14 @@
 ---
 import Base from './Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { person, article } from '../lib/schema';
 
 const { entry } = Astro.props;
+const schema = article({ title: entry.data.title, description: entry.data.summary, path: `/work/${entry.id}/` });
 ---
 <Base title={`${entry.data.title} - Siddhartha Khanooja`} description={entry.data.summary}>
+  <StructuredData schema={[person, schema]} />
   <a class="back" href="/">Siddhartha Khanooja</a>
   <header class="work-header">
     <h1>{entry.data.title}</h1>

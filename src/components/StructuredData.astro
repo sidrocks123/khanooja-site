@@ -1,0 +1,9 @@
+---
+// Renders JSON-LD. This is data, not executable script: browsers never run
+// `application/ld+json`. It exists so search engines and retrieval crawlers
+// can resolve the author as an entity rather than inferring one from prose.
+interface Props { schema: Record<string, unknown>[]; }
+const { schema } = Astro.props;
+const payload = { '@context': 'https://schema.org', '@graph': schema };
+---
+<script type="application/ld+json" set:html={JSON.stringify(payload)} />
