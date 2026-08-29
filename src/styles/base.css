@@ -96,3 +96,14 @@ a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-
 .prose ul { margin: 1.15em 0; padding-left: 1.15rem; max-width: var(--measure); }
 .prose li + li { margin-top: 0.4em; }
 .back { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; display: inline-block; margin-bottom: 2rem; }
+
+.post-list { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+.post-row { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; align-items: baseline; padding: 0.95rem 0; border-bottom: 1px solid var(--rule); }
+.post-row .t { font-family: var(--display); font-size: 1rem; font-weight: 500; }
+.post-row .t a { color: var(--ink); text-decoration: none; }
+.post-row .t a:hover { color: var(--signal); text-decoration: underline; }
+.post-row .s { display: block; font-size: 0.95rem; color: var(--ink-muted); margin-top: 0.2rem; }
+.post-row time { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-muted); white-space: nowrap; }
+.post-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.6rem; }
+.prose em { font-style: italic; }
+@media (max-width: 34rem) { .post-row { grid-template-columns: 1fr; } }

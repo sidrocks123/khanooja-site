@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const { entry } = Astro.props;
+const stamp = entry.data.date.toISOString().slice(0, 10);
+const shown = entry.data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<Base title={`${entry.data.title} - Heat to Light`} description={entry.data.summary}>
+  <a class="back" href="/writing/">Heat to Light</a>
+  <header class="work-header">
+    <h1>{entry.data.title}</h1>
+    <p class="post-meta"><time datetime={stamp}>{shown}</time></p>
+  </header>
+  <div class="prose"><slot /></div>
+  <SiteFooter />
+</Base>

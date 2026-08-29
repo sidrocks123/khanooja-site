@@ -5,6 +5,16 @@ import process from 'node:process';
 const FORBIDDEN = /—|–|--/g;
 const DELIMITER = /^-{3,}$/;
 
+// Current professional prose only. `src/content/writing` is deliberately
+// excluded: those posts were published in 2021 and 2022, before the
+// plain-hyphen rule existed, and are reproduced as they were written.
+// Editing their punctuation to satisfy a later house style would make the
+// archive a paraphrase rather than a record.
+export const SCAN_GLOBS = [
+  'src/content/work/**/*.md',
+  'src/content/pages/**/*.md',
+];
+
 export function findViolations(text) {
   const out = [];
   text.split('\n').forEach((line, i) => {
@@ -29,7 +39,9 @@ export async function checkFiles(paths) {
 
 async function main() {
   const paths = [];
-  for await (const entry of glob('src/content/**/*.md')) paths.push(entry);
+  for (const pattern of SCAN_GLOBS) {
+    for await (const entry of glob(pattern)) paths.push(entry);
+  }
   const violations = await checkFiles(paths);
   if (violations.length === 0) {
     console.log(`check-prose: ${paths.length} files clean`);

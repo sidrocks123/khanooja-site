@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findViolations } from './check-prose.mjs';
+import { findViolations, SCAN_GLOBS } from './check-prose.mjs';
 
 test('flags an em dash', () => {
   const found = findViolations('A system decides — a person is accountable.');
@@ -46,4 +46,11 @@ test('reports line and column of each violation', () => {
 
 test('reports every violation on a line', () => {
   assert.equal(findViolations('a — b -- c').length, 2);
+});
+
+test('scans current professional prose, not the writing archive', () => {
+  assert.deepEqual(SCAN_GLOBS, [
+    'src/content/work/**/*.md',
+    'src/content/pages/**/*.md',
+  ]);
 });
