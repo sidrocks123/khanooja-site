@@ -833,7 +833,10 @@ Expected: `clean: OK`.
 
 - [ ] **Step 7: Verify attribution language did not drift**
 
-Run: `grep -riE "spearhead|owned the strategy|Managing Directors" dist/ && echo "CHECK WORDING" || echo "attribution: OK"`
+Run: `grep -riE "spearhead|owned the strategy|drove the strategy" dist/ && echo "OVERCLAIM" || echo "OK"`
+Run: `grep -rn "Managing Director" dist/ && echo "SHOULD BE LOWERCASE" || echo "OK"`
+
+The capitalisation check must be case-sensitive. A case-insensitive grep matches the correct lowercase form too and reports a false positive.
 Expected: `attribution: OK`.
 
 - [ ] **Step 8: Commit**

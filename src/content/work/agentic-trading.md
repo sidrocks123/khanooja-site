@@ -6,40 +6,32 @@ measure: p95 4.3s to 1.8s
 order: 1
 ---
 
-## The platform, and what it still asked of you
+## The platform
 
-StratX is Motilal Oswal's in-house algorithmic F&O trading platform: a marketplace of exchange-approved, back-tested derivative strategies alongside a no-code builder and a Python builder for people who want to write their own.
+StratX is Motilal Oswal's in-house algorithmic F&O trading platform: a marketplace of exchange-approved, back-tested derivative strategies, a no-code strategy builder, and a Python builder for custom algorithms.
 
-It automates execution well. What it does not automate is knowing what you want. A trader arriving at StratX still has to translate an intention into the platform's vocabulary, and that translation is where most people stop. You either pick from a menu you do not fully understand, or you learn the builder, or you write Python. Three doors, each with a fee attached, and the fee is expertise.
+It executes trades. It does not help anyone decide what to trade. A user still has to turn an intention into the platform's vocabulary, either by choosing from the marketplace, learning the builder, or writing Python. Each route asks for expertise the platform does not supply.
 
-I led product on the layer that removes the door. You say what you want in your own words, and the system places it.
+I was AI product lead on a natural-language layer over it. The user says what they want and the system places it.
 
-We did not guess at scope. A survey of 3,400 participants set both what to build and what order to build it in, which is how the first release ended up covering 34 multi-leg strategies, limit and market orders, take-profit, stop-loss and trailing stop-loss, plus the tooling to read a position and square it off. Fifteen existing StratX APIs sat underneath it. The build ran 0-to-1 in five and a half weeks against a 24-week conventional estimate, using test-driven development with AI.
+A survey of 3,400 participants set the scope and the build order. The first release covered 34 multi-leg strategies, limit and market orders, take-profit, stop-loss and trailing stop-loss, and tooling to read and square off open positions, across 15 existing StratX APIs. We built it in five and a half weeks against a 24-week estimate, using test-driven development with AI.
 
-## Why the obvious build was the wrong one
+## Why the model does not parse intent
 
-The obvious build hands the whole sentence to a language model and asks it for a structured order.
+The straightforward design sends the user's sentence to a language model and asks it for a structured order.
 
-It demos beautifully. I did not want it in production, and the reason is specific rather than general. A multi-leg option strategy is several orders that only make sense together. Get one leg wrong, wrong strike, wrong expiry, wrong direction, and you have not made a typo. You have taken a position the client did not ask for, in a live exchange session, and there is no undo. The exchange does not care that a model was confident.
+We did not build that. A multi-leg option strategy is several orders that only work as a set. A wrong strike, expiry or direction puts a position on the client's book that they never asked for, in a live exchange session, and the exchange will not reverse it.
 
-This is the same shape of problem I worked on at Goldman Sachs, where the credit and fraud rules I implemented decided every Apple Card application. A system decides, a person is accountable for the decision, and the cost of a wrong output is real and not recoverable by apologising. When that is the shape, the question stops being "how well does it usually do" and becomes "what happens on the day it is wrong, and how would I know".
+I had met this problem before. At Goldman Sachs I implemented the credit and fraud strategies that decided every Apple Card application, as final owner of the production decision layer. An automated system produced the decision, but a person remained accountable for it, and a wrong decision cost real money. Under those conditions the useful question is not how often the system is right. It is what the system does when it is unsure.
 
-A model that is right 97% of the time is a good model and an unacceptable order router.
+So intent parsing runs on deterministic natural language processing, schema validation and slot filling. The parser extracts strategy, legs, strikes, expiry and order type into a schema and validates them. Anything missing or ambiguous produces a question to the user rather than an inferred value. If the input does not resolve to a complete valid order, nothing reaches the exchange.
 
-## Taking the parse off the model
+Intent classification was developed from fifteen prompt variants per capability. It reaches 95% on single-turn requests and 83% on multi-turn ones. The gap between those two numbers is why the system asks instead of guessing once a conversation runs past one exchange.
 
-So the intent parser does not use the model.
+The model still does what models are good at. Per-user retrieval on MongoDB and Redis gives the assistant context on what the user actually holds. Voice input is native audio in Hindi, English and Hinglish, because most of these users do not describe their trades in English. We started on AWS Bedrock with Nova Pro and later moved to Gemini 2.5 Flash on Google Cloud Vertex.
 
-Understanding what the user asked for runs on deterministic natural language processing, schema validation and slot filling. The system extracts the strategy, the legs, the strikes, the expiry and the order type into a schema, validates them, and asks about anything missing rather than inferring it. If the input does not resolve to a complete, valid order, nothing is placed. The failure mode is a question, not a trade.
+## Results
 
-Getting there was unglamorous. Intent classification was developed against fifteen prompt variants per capability and sits at 95% on single-turn requests and 83% on multi-turn ones. The multi-turn number is the honest one to watch, and it is why the system asks rather than assumes when a conversation gets ambiguous.
+Taking intent parsing off the model cut p95 latency from 4.3 seconds to 1.8, and input token cost by 62%.
 
-The model still does the things a model is good at. Per-user retrieval on MongoDB and Redis gives the conversation memory of what someone actually holds. The layer runs native-audio voice in Hindi, English and Hinglish, which matters more than it sounds: the people this was built for do not narrate their trades in English. We started on AWS Bedrock with Nova Pro and moved to Gemini 2.5 Flash on GCP Vertex.
-
-## What it bought
-
-Taking the parse off the model was a correctness decision. It paid twice more anyway.
-
-Latency at p95 went from 4.3 seconds to 1.8. Input token cost fell 62%. And the product stopped depending on a particular frontier model behaving a particular way, which meant swapping the provider underneath it became a migration rather than a rewrite.
-
-That is the part I would defend hardest. The constraint that looked like it would cost us, refusing to let the model decide what the user meant, is the constraint that made the system fast, cheap and portable. It usually goes that way. Deciding what you will not let the software do is most of the design.
+It also removed the dependency on one frontier model's behaviour. When we changed provider, we changed a component rather than rewriting the product.
