@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const about = await getEntry('pages', 'about');
+const { Content } = await render(about!);
+---
+<Base title="About - Siddhartha Khanooja" description={about!.data.description}>
+  <a class="back" href="/">Siddhartha Khanooja</a>
+  <header class="work-header"><h1>About</h1></header>
+  <div class="prose"><Content /></div>
+  <SiteFooter />
+</Base>
