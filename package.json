@@ -1,0 +1,13 @@
+{
+  "name": "khanooja-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"scripts/**/*.test.mjs\"",
+    "check:prose": "node scripts/check-prose.mjs",
+    "build": "npm run check:prose && astro build",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  }
+}
