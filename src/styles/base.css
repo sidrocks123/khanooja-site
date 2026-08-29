@@ -88,3 +88,11 @@ a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-
   .work-row { grid-template-columns: 1.5rem 1fr; }
   .work-measure { grid-column: 2; }
 }
+
+.work-header { margin-bottom: 2.5rem; }
+.work-header h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+.work-summary { font-size: 1.15rem; color: var(--ink-muted); margin-top: 0.9rem; }
+.prose h2 { font-size: 1.1rem; letter-spacing: -0.01em; }
+.prose ul { margin: 1.15em 0; padding-left: 1.15rem; max-width: var(--measure); }
+.prose li + li { margin-top: 0.4em; }
+.back { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; display: inline-block; margin-bottom: 2rem; }
