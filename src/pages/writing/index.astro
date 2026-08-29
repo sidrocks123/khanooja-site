@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+const posts = (await getCollection('writing'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Heat to Light" description="Occasional writing by Siddhartha Khanooja.">
+  <a class="back" href="/">Siddhartha Khanooja</a>
+  <header class="work-header">
+    <h1>Heat to Light</h1>
+    <p class="work-summary">Opinions with depth, not anger.</p>
+  </header>
+  <div class="post-list">
+    {posts.map((p) => (
+      <div class="post-row">
+        <span>
+          <span class="t"><a href={`/writing/${p.id}/`}>{p.data.title}</a></span>
+          <span class="s">{p.data.summary}</span>
+        </span>
+        <time datetime={p.data.date.toISOString().slice(0, 10)}>
+          {p.data.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}
+        </time>
+      </div>
+    ))}
+  </div>
+  <SiteFooter />
+</Base>

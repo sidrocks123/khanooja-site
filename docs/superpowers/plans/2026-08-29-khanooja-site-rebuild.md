@@ -50,7 +50,7 @@ The build-time enforcement of the dash rule, ported from `check_dashes()` in the
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/",
+    "test": "node --test \"scripts/**/*.test.mjs\"",
     "check:prose": "node scripts/check-prose.mjs",
     "build": "npm run check:prose && astro build",
     "dev": "astro dev",
@@ -389,7 +389,7 @@ git commit -m "Scaffold Astro site with the Instrument design tokens"
 Defines the typed content layer. Schemas are the guard that stops a case study shipping without the pieces the home page index needs.
 
 **Files:**
-- Create: `src/content/config.ts`
+- Create: `src/content.config.ts`
 - Create: `src/content/pages/home.md`
 - Test: `scripts/schema.test.mjs`
 
@@ -397,7 +397,7 @@ Defines the typed content layer. Schemas are the guard that stops a case study s
 - Consumes: nothing from earlier tasks.
 - Produces: three collections. `work` entries have `{ title, summary, decision, measure, order }` where `order` is a number controlling home page sequence. `writing` entries have `{ title, date, summary }`. `pages` entries have `{ title, description }`. Later tasks read these via `getCollection('work')`, `getCollection('writing')` and `getEntry('pages', 'home')`.
 
-- [ ] **Step 1: Create `src/content/config.ts`**
+- [ ] **Step 1: Create `src/content.config.ts`**
 
 ```typescript
 import { defineCollection, z } from 'astro:content';
@@ -643,7 +643,7 @@ const { Content } = await render(home);
 
 - [ ] **Step 5: Build and verify the row renders**
 
-Run: `npm run build && grep -c "work-row" dist/index.html`
+Run: `npm run build && grep -o 'class="work-row"' dist/index.html | wc -l`
 Expected: `1` at this point (only the agentic trading stub exists). The remaining three arrive in Tasks 5 and 6.
 
 - [ ] **Step 6: Verify the measured-value column is present**
@@ -820,7 +820,7 @@ Expected: clean. Fix any flagged dash before continuing.
 
 - [ ] **Step 5: Build and verify all four rows and routes**
 
-Run: `npm run build && grep -c "work-row" dist/index.html`
+Run: `npm run build && grep -o 'class="work-row"' dist/index.html | wc -l`
 Expected: `4`.
 
 Run: `for s in agentic-trading night-owl mcp apple-card; do test -f "dist/work/$s/index.html" && echo "$s OK" || echo "$s MISSING"; done`
@@ -833,7 +833,10 @@ Expected: `clean: OK`.
 
 - [ ] **Step 7: Verify attribution language did not drift**
 
-Run: `grep -riE "spearhead|owned the strategy|Managing Directors" dist/ && echo "CHECK WORDING" || echo "attribution: OK"`
+Run: `grep -riE "spearhead|owned the strategy|drove the strategy" dist/ && echo "OVERCLAIM" || echo "OK"`
+Run: `grep -rn "Managing Director" dist/ && echo "SHOULD BE LOWERCASE" || echo "OK"`
+
+The capitalisation check must be case-sensitive. A case-insensitive grep matches the correct lowercase form too and reports a false positive.
 Expected: `attribution: OK`.
 
 - [ ] **Step 8: Commit**
@@ -981,7 +984,7 @@ const posts = (await getCollection('writing'))
 
 - [ ] **Step 8: Build and verify**
 
-Run: `npm run build && grep -c "post-row" dist/writing/index.html`
+Run: `npm run build && grep -o 'class="post-row"' dist/writing/index.html | wc -l`
 Expected: `2`.
 
 Run: `grep -oE "Jul 2021|Mar 2022" dist/writing/index.html`
