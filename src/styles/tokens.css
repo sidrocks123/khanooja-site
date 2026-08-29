@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+
+  --paper:        #E7EAED;
+  --paper-raised: #F2F4F6;
+  --ink:          #12171B;
+  --ink-muted:    #4E5A63;
+  --ink-faint:    #7B8791;
+  --rule:         #C0C8CE;
+  --signal:       #0E5C55;
+  --signal-wash:  #B7E0DA;
+
+  --display: 'Archivo Variable', system-ui, sans-serif;
+  --body:    'Newsreader Variable', Georgia, serif;
+  --mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  --measure: 62ch;
+  --gutter:  clamp(1.25rem, 5vw, 3.5rem);
+}
