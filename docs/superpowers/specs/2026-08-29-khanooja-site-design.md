@@ -61,6 +61,8 @@ compliance. Section 0 of the handoff applies here at least as strictly.
 - The 14.5M StratX client base and the 40M+ firm client base
 - That Night Owl and agentic trading are pre-production
 - Retention (+25%) and acquisition (+23%) lifts on Trade Guide Signal
+- ~200 hours per month saved per fund manager on Night Owl. Internal
+  productivity data about identifiable colleagues. Ruled out by Sid 2026-08-29
 
 **Cleared by precedent** (already public on the live LinkedIn profile, so
 publishing them here adds no exposure):
@@ -72,14 +74,14 @@ publishing them here adds no exposure):
 - Every Goldman Sachs and HSBC dollar figure
 - The deterministic NLP, schema validation and slot filling decision
 
-**Requires Sid's explicit clearance before use** (not on LinkedIn, and not on
-the section 0 list, so neither cleared nor forbidden):
+**Cleared by Sid on 2026-08-29**, having been neither on LinkedIn nor on the
+section 0 list. Both are engineering measurements of a system he built, not
+business or client data:
 
 - 62% input token cost reduction
 - 95% single-turn / 83% multi-turn intent classification accuracy
-- ~200 hours per month saved per fund manager
 
-Until cleared, these are omitted. Status: **open, see section 10.**
+Both attach to the agentic trading case study and to nothing else.
 
 ### Soft-foundation numbers
 
@@ -363,10 +365,7 @@ upside, real downside.
 
 These are real and worth doing. None belongs in this build.
 
-1. **Clearance on the three borderline figures** in section 2. Blocking only for
-   the agentic trading case study, which is stronger with the token cost and
-   classification accuracy numbers and fine without them.
-2. **Whether `/about` offers CV downloads**, and which of the six variants.
+1. **Whether `/about` offers CV downloads**, and which of the six variants.
 3. **Rebuilding the six CVs to print `khanooja.com` explicitly.** Currently the
    domain appears only inside the email address. Adding a standalone link breaks
    the build's "two live hyperlinks per file" invariant, so it is a deliberate
